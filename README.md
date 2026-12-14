@@ -1,33 +1,45 @@
-# HealthGuard 🏥
+# Health Guard
 
-A feature-rich mobile application frontend built with **Flutter**, designed to facilitate communication between patients, doctors, and family members. This project demonstrates a modular UI architecture for tracking vital signs and managing medical records.
+A Flutter app for tracking health data, with separate screens for patients,
+doctors, family members and admins. It is a frontend prototype: there is no
+backend in this repo and nothing is saved between runs. Logins are faked, and the
+patients, doctors, vital readings and reports you see are sample data generated
+in the app.
 
-> **Note:** This repository focuses on the **Presentation Layer (Frontend)** and UI logic. It is designed to consume RESTful APIs for backend services.
+## What it does
 
-## 📱 Project Overview
+- Patients get a dashboard with a bar chart of a monthly health score and a line
+  chart for each vital over the last 30 days: heart rate, systolic and diastolic
+  blood pressure, blood oxygen and temperature.
+- Patients can add, edit and delete vital log entries, set up medication reminders
+  (name, dosage, time, days of the week, on/off), search for a doctor by name and
+  send a link request, and link family members by ID.
+- Doctors see a searchable list of their patients. Opening a patient shows their
+  vital charts and a list of medical reports that the doctor can add, edit or delete.
+- Family members link to a patient by ID and can view that patient's charts.
+- Admins see doctors split into verified and unverified lists and can verify or
+  unverify each one.
+- Every role has a profile screen for editing their details, and there is a
+  registration form with validation.
 
-HealthGuard addresses the complexity of modern healthcare monitoring by providing tailored interfaces for different stakeholders. The application implements strict role-based navigation and data visualization to make health trends accessible and actionable.
+Medication reminders are stored in a list only. They don't schedule any
+notifications.
 
-## 🚀 Key Features
+## How it's built
 
-* **Multi-Role Experience:** Distinct UI flows and dashboards tailored specifically for **Patients** (monitoring), **Doctors** (analysis), and **Family Members** (caregiving).
-* **Advanced Data Visualization:** Integrated custom charting components to visualize complex medical trends, such as heart rate variability and blood pressure history, in real-time.
-* **Medical Record Management:** Structured interfaces for viewing and managing comprehensive health data, including Lab Reports, Monthly Summaries, and Daily Vital Logs.
-* **Family Monitoring System:** Dedicated workflows allowing guardians to track the health status and medication adherence of their dependents.
-* **Secure Authentication Flow:** Complete UI implementation for Login and Registration, designed to handle token-based authentication and session management.
+Flutter and Dart, using plain StatefulWidgets and setState. The logged-in user is
+held in memory by a singleton `AuthService`. Charts are drawn with `fl_chart`.
+The app also uses `intl` for date formatting, `uuid` for report IDs, and
+`flutter_svg` for the splash screen icon.
 
-## 🏗 Architecture & Design
+Code is split into `lib/screens` (one folder per role), `lib/models` and
+`lib/widgets` (the drawer and the two chart widgets).
 
-The codebase follows a scalable **Component-Based Architecture** to ensure maintainability and UI consistency:
+## Running it
 
-* **Role-Based Separation:** The UI logic is segregated by user role, ensuring that patients and doctors see strictly relevant information without logic coupling.
-* **Reusable Widget Library:** A collection of custom-built UI components (Charts, Cards, Input Fields) used across the app to maintain a consistent Design System.
-* **Service Abstraction:** A dedicated layer handles communication logic, preparing the app for seamless integration with backend APIs and authentication providers.
-* **Strong Typing:** Utilizes strict data models to ensure type safety when handling complex medical data structures.
+    flutter pub get
+    flutter run
 
-## 🛠 Tech Stack
-
-* **Framework:** Flutter
-* **Language:** Dart
-* **Architecture:** Modular / Component-Based
-* **Visualization:** Custom Charting Libraries
+To log in, enter `patient`, `doctor`, `family` or `admin` as the username and `x`
+as the password. The username picks the role. Registration only shows a
+confirmation message. It doesn't create an account.
